@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Damee Library Smoke",
+    "slug": "damee-library-smoke",
+    "version": "1.0.0",
+    "platforms": ["android", "ios"]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "name": "@cirnono/damee-core",
+  "version": "0.1.0",
+  "description": "Damee platform-neutral business dates, money and menu rules",
+  "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cirnono/damee-libraries.git",
+    "directory": "packages/core"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      },
+      "default": "./dist/esm/index.js"
+    },
+    "./menu": {
+      "import": {
+        "types": "./dist/esm/menu.d.ts",
+        "default": "./dist/esm/menu.js"
+      },
+      "require": {
+        "types": "./dist/cjs/menu.d.ts",
+        "default": "./dist/cjs/menu.js"
+      },
+      "default": "./dist/esm/menu.js"
+    },
+    "./money": {
+      "import": {
+        "types": "./dist/esm/money.d.ts",
+        "default": "./dist/esm/money.js"
+      },
+      "require": {
+        "types": "./dist/cjs/money.d.ts",
+        "default": "./dist/cjs/money.js"
+      },
+      "default": "./dist/esm/money.js"
+    },
+    "./calendar": {
+      "import": {
+        "types": "./dist/esm/calendar.d.ts",
+        "default": "./dist/esm/calendar.js"
+      },
+      "require": {
+        "types": "./dist/cjs/calendar.d.ts",
+        "default": "./dist/cjs/calendar.js"
+      },
+      "default": "./dist/esm/calendar.js"
+    },
+    "./daily-cash": {
+      "import": {
+        "types": "./dist/esm/daily-cash.d.ts",
+        "default": "./dist/esm/daily-cash.js"
+      },
+      "require": {
+        "types": "./dist/cjs/daily-cash.d.ts",
+        "default": "./dist/cjs/daily-cash.js"
+      },
+      "default": "./dist/esm/daily-cash.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "dependencies": {
+    "@cirnono/damee-contracts": "workspace:^"
+  }
+}

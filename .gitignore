@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.next/
+.expo/
+coverage/
+*.tgz
+*.tsbuildinfo
+.env
+.env.*
+.npmrc
+.npmrc.*
+*.npmrc
+.DS_Store
+artifacts/
