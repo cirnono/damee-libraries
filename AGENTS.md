@@ -8,3 +8,6 @@
 - Keep the existing rights statement until the owner selects a license. Check third-party terms for every redistributed file.
 - Require a PR with green CI. Publish only through the manual main workflow to GitHub Packages after explicit owner approval. Compare the exact reviewed SHA and archive digests before granting the publication step access. Never rebuild in the write job or overwrite a version.
 - Use read-only credentials for installation, limit their lifetime to that step and keep them out of source, images, logs and shipped code. Never publish application changes from this workspace.
+
+- Keep the GitHub Packages scope explicit. Use only the workflow token for publishing. Check each package's Public visibility, linked repository, exact version and downloaded SHA256 before releasing its dependent.
+- Protect main with strict core (22), core (24) and platforms checks. Keep package-release restricted to main, owner-only manual dispatch, exact source SHA and a separate confirmation. This policy requires no second human reviewer.
