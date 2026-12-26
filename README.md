@@ -1,15 +1,15 @@
 # Damee Libraries
 
-Platform-neutral TypeScript packages for normalized menu snapshots, calendar dates, minor units and translations. Candidate version 0.1.0 targets **GitHub Packages**. Check [release status](docs/release.md) before installing.
+Platform-neutral TypeScript packages for normalized menu snapshots, calendar dates, minor units and translations. Version **0.1.0** is published on **GitHub Packages**. Both packages are Public. Installing them requires GitHub npm registry authentication. See the [release evidence](docs/release.md).
 
-| Package                                                  | API                                                                                 |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| [@cirnono/damee-contracts](packages/contracts/README.md) | Zod schemas and inferred types for menu snapshots                                   |
-| [@cirnono/damee-core](packages/core/README.md)           | Pure functions and subpath exports for calendar, money, daily cash and menu helpers |
+| Package                                                                                           | API                                                                                 |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [@cirnono/damee-contracts](https://github.com/users/cirnono/packages/npm/package/damee-contracts) | Zod schemas and inferred types for menu snapshots                                   |
+| [@cirnono/damee-core](https://github.com/users/cirnono/packages/npm/package/damee-core)           | Pure functions and subpath exports for calendar, money, daily cash and menu helpers |
 
 ## Installation
 
-Use the [consumer guide](docs/consumer.md) to configure the scope and authenticate. Public package visibility and anonymous npm installation are separate checks.
+Use the [consumer guide](docs/consumer.md) to configure the scope and authenticate. Anonymous npm and pnpm installs returned HTTP 401 in clean projects.
 
 ```sh
 pnpm add -E @cirnono/damee-contracts@0.1.0 @cirnono/damee-core@0.1.0 zod@4.6.7

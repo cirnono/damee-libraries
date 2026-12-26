@@ -2,7 +2,9 @@
 
 Check the [release record](release.md) for availability. Use a separate directory outside the workspace for verification. GitHub documents npm authentication even for public packages. Public source browsing, package metadata and tarball retrieval can have different access policies. See [GitHub npm registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry).
 
-## Developer installation
+## Access and developer installation
+
+Version 0.1.0 is listed as Public. In independent clean-cache tests, anonymous npm and pnpm installs returned HTTP 401. The same status applied to direct anonymous metadata and tarball requests for each package. Both authenticated clients installed and loaded the release. Configure the scope and read credential for the installer. A GitHub browser session alone cannot authenticate the CLI.
 
 Use a user-level config readable only by its owner, or set NPM_CONFIG_USERCONFIG to a protected file outside the repository. Keep the default registry for third-party dependencies.
 
@@ -20,6 +22,8 @@ pnpm add --save-exact --strict-peer-dependencies --ignore-scripts zod@4.6.7 @cir
 ```
 
 Contracts requires Zod >=4.6.6 <5. Core depends on contracts ^0.1.0. Verify the selected registry and resolved versions, including the transitive dependency, and ensure that the lock contains no tokens or local source overrides. Commit the application manifest and one lockfile. Use npm ci or pnpm install --frozen-lockfile. Roll back code, manifest and lockfile together and redeploy the prior tested consumer. Retain published versions for existing lockfiles.
+
+To check the Zod peer before adding the package, declare the exact dependencies in a clean manifest and run a fresh strict install. With pnpm, use `pnpm install --strict-peer-dependencies` on that manifest. Also test the frozen lockfile install. An incremental add can behave differently.
 
 ## Build credentials
 
